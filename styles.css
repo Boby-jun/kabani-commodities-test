@@ -1332,3 +1332,13 @@
     .contact-form .role-group .chip input:checked + span { padding-left: 34px; }
     .contact-form .role-group .chip input:checked + span::before { position: absolute; left: 13px; top: 50%; margin: -7px 0 0; }
     @media (max-width: 430px) { .contact-form .role-group .chip-row { gap: 8px; } .contact-form .role-group .chip span, .contact-form .role-group .chip input:checked + span { padding-left: 29px; padding-right: 12px; font-size: 13.5px; } .contact-form .role-group .chip input:checked + span::before { left: 9px; } }
+    @media (max-width: 1000px) {
+      .contact-stage .contact-grid { grid-template-columns: 1fr; gap: 28px; }
+      .contact-stage .contact-aside { max-width: none; }
+      .contact-intro > p { max-width: 56ch; }
+    }
+    @media (max-width: 720px) {
+      .contact-stage .contact-form .form-row, .contact-stage .contact-form .form-row-top { grid-template-columns: 1fr; }
+      .contact-stage .contact-form { padding: 22px 18px 20px; }
+      .contact-form .role-group .chip-row { flex-wrap: wrap; }
+    }
