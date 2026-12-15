@@ -1239,16 +1239,18 @@
       #panel-supply .market-table th:nth-child(6) { width: 10%; }
       #panel-supply .market-table th:nth-child(7) { width: 10%; }
       #panel-supply .market-table th:nth-child(8) { width: 10%; }
-      #panel-demand .market-table th:nth-child(1) { width: 18%; }
+      #panel-demand .market-table th:nth-child(1) { width: 16%; }
       #panel-demand .market-table th:nth-child(2) { width: 9%; }
       #panel-demand .market-table th:nth-child(3) { width: 10%; }
-      #panel-demand .market-table th:nth-child(4) { width: 12%; }
+      #panel-demand .market-table th:nth-child(4) { width: 11%; }
       #panel-demand .market-table th:nth-child(5) { width: 9%; }
       #panel-demand .market-table th:nth-child(6) { width: 9%; }
-      #panel-demand .market-table th:nth-child(7) { width: 11%; }
-      #panel-demand .market-table th:nth-child(8) { width: 9%; }
-      #panel-demand .market-table th:nth-child(9) { width: 13%; }
-      .market-panel .row-go { white-space: nowrap; }
+      #panel-demand .market-table th:nth-child(7) { width: 12%; }
+      #panel-demand .market-table th:nth-child(8) { width: 10%; }
+      #panel-demand .market-table th:nth-child(9) { width: 14%; }
+      .market-panel .row-go { white-space: nowrap; padding: 8px 13px; }
+      .market-panel .market-table th .slicer-btn { padding: 8px 6px; gap: 4px; line-height: 1.25; text-align: left; }
+      .market-panel .market-table th .slicer-label { white-space: normal; text-overflow: clip; overflow: visible; }
     }
     /* Below 1181px the lists become cards (a nine-column table cannot stay readable there); filters sit in the bar above */
     @media (max-width: 1180px) {
