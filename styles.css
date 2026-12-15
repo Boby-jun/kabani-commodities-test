@@ -1315,3 +1315,14 @@
       .contact-stage .contact-form .form-row, .contact-stage .contact-form .form-row-top { grid-template-columns: 1fr; }
       .contact-stage .contact-form .form-submit { align-self: stretch; }
     }
+    .contact-stage .section-inner { max-width: 1240px; }
+    .contact-stage .contact-grid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+    .contact-stage { padding: 20px 0 28px; }
+    .contact-stage .contact-form { padding: 24px 30px 22px; gap: 12px; }
+    .contact-stage .contact-form .form-section { gap: 12px; }
+    .contact-stage .contact-form .form-row, .contact-stage .contact-form .form-row-top { gap: 12px; }
+    .contact-stage .contact-form .form-group input[type=text], .contact-stage .contact-form .form-group input[type=email],
+    .contact-stage .contact-form .ms-btn, .contact-stage .contact-form .phone > input[type=tel], .contact-stage .contact-form .cc-btn { min-height: 44px; }
+    .contact-stage .contact-form .form-group textarea { min-height: 72px; }
+    .contact-stage .contact-form .role-group { flex-direction: row; align-items: center; flex-wrap: wrap; gap: 8px 18px; }
+    @media (max-width: 1000px) { .contact-stage { padding: 36px 0 48px; } }
