@@ -1186,3 +1186,21 @@
     .req-docs ul { margin: 6px 0 0; padding-left: 18px; columns: 2; column-gap: 28px; color: var(--ink-soft); line-height: 1.6; }
     .req-docs li { break-inside: avoid; }
     @media (max-width: 720px) { .req-docs ul { columns: 1; } }
+
+    /* documents: a button under the commodity name; the list opens in a pop-up. Cells line up on the first line of the row. */
+    .market-table td { vertical-align: baseline; }
+    .market-table td.col-go { vertical-align: baseline; }
+    .docs-btn { display: inline-flex; align-items: center; min-height: 36px; margin-top: 10px; padding: 7px 16px; border-radius: 999px; border: 1px solid var(--tan); background: var(--white); color: var(--tan); font: 600 13px 'Montserrat', sans-serif; cursor: pointer; transition: background 0.15s, color 0.15s; white-space: nowrap; }
+    .docs-btn:hover { background: var(--tan); color: var(--white); }
+    .docs-btn:focus-visible { outline: 3px solid var(--tan-pale); outline-offset: 2px; }
+    .docs-dialog { width: min(520px, calc(100vw - 32px)); }
+    .docs-dlg-sub { margin-bottom: 18px; }
+    .docs-dlg-list { list-style: none; margin: 0 0 18px; padding: 0; max-height: min(52vh, 420px); overflow: auto; border-top: 1px solid var(--border); }
+    .docs-dlg-list li { display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 10px 2px; border-bottom: 1px solid var(--border); font-size: 14.5px; line-height: 1.4; font-weight: 500; color: var(--ink); }
+    .docs-dlg-list li > span:not(.docs-dlg-status) { flex: 1 1 auto; min-width: 0; }
+    .docs-dlg-status { flex: none; margin-left: auto; font-size: 12.5px; font-weight: 600; color: var(--ink-soft); white-space: nowrap; }
+    .docs-dlg-legend { margin: 0 0 14px; }
+    .docs-dlg-legend[hidden] { display: none; }
+    .docs-dlg-note { margin: 0; font-size: 13px; line-height: 1.6; color: var(--ink-soft); }
+    .docs-dlg-note a { color: var(--tan); font-weight: 600; }
+    @media (max-width: 720px) { .docs-btn { margin-top: 8px; } .docs-dlg-list li { flex-wrap: wrap; row-gap: 2px; } .docs-dlg-status { flex-basis: 100%; margin-left: 22px; } }

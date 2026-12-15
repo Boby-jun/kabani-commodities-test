@@ -823,25 +823,38 @@ var MarketFilter = (function () {
     var c = (DOCS.countries || {})[origin], ren = (c && c.rename) || {};
     return ren[key] || docNames[key] || key;
   }
-  function docCell(type, r) {
-    var items = String(r.docs || '').split(',').filter(Boolean).map(function (x) { var m = /^(.*?)(?::([rog]))?$/.exec(x); return { key: m[1], status: m[2] || 'r' }; });
-    if (!items.length) return 'None listed';
-    var det = document.createElement('details'); det.className = 'docs';
-    var sum = document.createElement('summary'); var cn = document.createElement('span'); cn.className = 'docs-count'; cn.textContent = items.length + (items.length === 1 ? ' document' : ' documents'); sum.appendChild(cn);
-    if (type === 'supply') ['g', 'o', 'r'].forEach(function (k) {
-      var n = items.filter(function (d) { return d.status === k; }).length; if (!n) return;
-      var c = document.createElement('span'); c.className = 'docs-n'; c.title = STATUS[k]; c.setAttribute('aria-label', n + ' ' + STATUS[k].toLowerCase());
-      var dot = document.createElement('i'); dot.className = 'dot dot-' + k; c.appendChild(dot); c.appendChild(document.createTextNode(String(n))); sum.appendChild(c);
-    });
-    var ul = document.createElement('ul');
-    items.forEach(function (d) {
-      var li = document.createElement('li');
-      if (type === 'supply') { var dot = document.createElement('i'); dot.className = 'dot dot-' + d.status; dot.title = STATUS[d.status]; li.appendChild(dot); }
-      li.appendChild(document.createTextNode(docName(d.key, r.origin)));
-      if (type === 'supply') { var sr = document.createElement('span'); sr.className = 'sr-only'; sr.textContent = ' (' + STATUS[d.status] + ')'; li.appendChild(sr); }
+  /* A button under the commodity name opens a pop-up with the document names and their status. Never the files. */
+  var docsDlg = null;
+  function docsDialog() {
+    if (docsDlg) return docsDlg;
+    var d = document.createElement('dialog'); d.className = 'login-dialog docs-dialog'; d.setAttribute('aria-labelledby', 'docs-dlg-title');
+    d.innerHTML = '<button type="button" class="login-close" aria-label="Close">&times;</button><h2 id="docs-dlg-title"></h2><p class="login-lead docs-dlg-sub"></p><ul class="docs-dlg-list"></ul><p class="docs-legend docs-dlg-legend"><span><i class="dot dot-r"></i>To be verified</span><span><i class="dot dot-o"></i>In verification</span><span><i class="dot dot-g"></i>Verified</span></p><p class="docs-dlg-note">Only the names and the status are shown here, never the documents themselves. <a href="contact.html">Ask us</a> if you need more.</p>';
+    d.querySelector('.login-close').addEventListener('click', function () { d.close(); });
+    d.addEventListener('click', function (e) { if (e.target === d) d.close(); });
+    document.body.appendChild(d); docsDlg = d; return d;
+  }
+  function openDocs(type, r, items) {
+    var d = docsDialog(), supply = type === 'supply';
+    d.querySelector('h2').textContent = supply ? 'Documents available' : 'Documents required';
+    d.querySelector('.docs-dlg-sub').textContent = [byslug[r.commodity], r.origin].filter(Boolean).join(' · ') + ' · ' + items.length + (items.length === 1 ? ' document' : ' documents');
+    var ul = d.querySelector('.docs-dlg-list'); ul.textContent = '';
+    items.forEach(function (it) {
+      var li = document.createElement('li'), nm = document.createElement('span'); nm.textContent = docName(it.key, r.origin);
+      if (supply) { var dot = document.createElement('i'); dot.className = 'dot dot-' + it.status; li.appendChild(dot); }
+      li.appendChild(nm);
+      if (supply) { var st = document.createElement('span'); st.className = 'docs-dlg-status'; st.textContent = STATUS[it.status]; li.appendChild(st); }
       ul.appendChild(li);
     });
-    det.appendChild(sum); det.appendChild(ul); return det;
+    d.querySelector('.docs-dlg-legend').hidden = !supply;
+    if (typeof d.showModal === 'function') d.showModal(); else d.setAttribute('open', '');
+  }
+  function docButton(type, r) {
+    var items = String(r.docs || '').split(',').filter(Boolean).map(function (x) { var m = /^(.*?)(?::([rog]))?$/.exec(x); return { key: m[1], status: m[2] || 'r' }; });
+    if (!items.length) return null;
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'docs-btn';
+    b.textContent = type === 'demand' ? 'See documents required' : 'See documents available';
+    b.addEventListener('click', function () { openDocs(type, r, items); });
+    return b;
   }
   function td(label, node) {
     var c = document.createElement('td'); c.setAttribute('data-label', label);
@@ -855,7 +868,7 @@ var MarketFilter = (function () {
       var a = document.createElement('a'); a.className = 'row-name'; a.href = r.commodity + '.html'; a.textContent = byslug[r.commodity];
       var nameCell = td('Commodity', a); nameCell.className = 'cell-name';
       if (r.details) { var note = document.createElement('span'); note.className = 'row-note'; note.textContent = r.details; nameCell.appendChild(note); }
-      var dc0 = docCell(type, r); if (typeof dc0 !== 'string') nameCell.appendChild(dc0);
+      var db = docButton(type, r); if (db) nameCell.appendChild(db);
       tr.appendChild(nameCell);
       tr.appendChild(td('Origin', r.origin || (type === 'supply' ? 'Shared on request' : 'Any')));
       tr.appendChild(td('Volume', r.volume || 'On request'));
