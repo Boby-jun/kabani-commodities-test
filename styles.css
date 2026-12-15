@@ -1423,6 +1423,8 @@
       .docs-dlg-list li { align-items: flex-start; }
       .docs-dlg-list li > i.dot { align-self: flex-start; margin-top: 6px; }
       .docs-dlg-list li > span:not(.docs-dlg-status) { flex: 1 1 calc(100% - 24px); }
+      .slicer-opt { padding: 11px 6px; }
+      .slicer-opt input { width: 20px; height: 20px; }
       .foot-col ul { gap: 0; }
       .foot-col li a { display: inline-block; padding: 11px 0; }
       .foot-bottom a { display: inline-flex; align-items: center; min-height: 44px; }
