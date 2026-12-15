@@ -1417,6 +1417,8 @@
       .map-controls button { width: 40px; height: 40px; }
       .panel-showall { min-height: 44px; }
       .admin-bar .nav-logo, .admin-bar a { display: inline-flex; align-items: center; min-height: 44px; }
+      .other-list a { min-height: 44px; display: inline-flex; align-items: center; }
+      .breadcrumb a { display: inline-block; padding: 10px 0; }
       .foot-col ul { gap: 0; }
       .foot-col li a { display: inline-block; padding: 11px 0; }
       .foot-bottom a { display: inline-flex; align-items: center; min-height: 44px; }
