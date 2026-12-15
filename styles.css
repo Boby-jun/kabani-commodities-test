@@ -54,7 +54,7 @@
       padding: 120px 40px 80px;
       background:
         linear-gradient(180deg, rgba(12,18,16,0.62) 0%, rgba(12,18,16,0.50) 45%, rgba(12,18,16,0.72) 100%),
-        url('images/hero-connection.jpg') center 30%/cover no-repeat;
+        url('images/hero-connection.webp') center 30%/cover no-repeat;
     }
     .hero-inner { position: relative; z-index: 1; max-width: 820px; }
     .hero-eyebrow {
@@ -200,7 +200,7 @@
       padding: 76px 0 132px; color: var(--white);
       background:
         linear-gradient(180deg, rgba(12,18,16,0.62) 0%, rgba(12,18,16,0.50) 100%),
-        url('images/contact-banner.jpg') center 52%/cover no-repeat;
+        url('images/contact-banner.webp') center 52%/cover no-repeat;
     }
     .contact-banner h1 { font-size: clamp(30px, 4vw, 46px); font-weight: 700; line-height: 1.15; letter-spacing: -0.01em; margin-bottom: 14px; text-wrap: balance; }
     .contact-banner h1 span { color: var(--tan-light); }
@@ -266,7 +266,7 @@
       aspect-ratio: 1000 / 439; width: 100%; min-width: 0; align-self: start; touch-action: pan-y; cursor: grab; outline: none;
     }
     /* Photo behind the home-page sourcing map: the picture is tinted bottle green so land and the brass source countries stay legible on top of it. */
-    #sourcing .map-stage { background: #1A1F21 url("images/sourcing-ship.jpg") 50% 62% / cover no-repeat; border-color: transparent; }
+    #sourcing .map-stage { background: #1A1F21 url("images/sourcing-ship.webp") 50% 62% / cover no-repeat; border-color: transparent; }
     #sourcing .map-stage::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(31,77,58,0.70), rgba(26,45,37,0.82)); }
     #sourcing #world-map .land { fill: #F4F3EE; fill-opacity: 0.93; stroke: rgba(31,77,58,0.38); }
     #sourcing #world-map .land.is-source { fill: var(--tan-light); fill-opacity: 1; stroke: #F4F3EE; }
@@ -750,7 +750,7 @@
     nav .nav-login:focus-visible, nav .nav-links a:focus-visible { outline-color: var(--tan-light); }
 
     /* ── SUPPLY & DEMAND MAP: same look as the home-page sourcing map (photo, cream land). Supply = brass, demand = mint, both = stripes. ── */
-    #panel-map .map-stage { background: #1A1F21 url("images/sourcing-ship.jpg") 50% 62% / cover no-repeat; border-color: transparent; }
+    #panel-map .map-stage { background: #1A1F21 url("images/sourcing-ship.webp") 50% 62% / cover no-repeat; border-color: transparent; }
     #panel-map .map-stage::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(31,77,58,0.70), rgba(26,45,37,0.82)); }
     #panel-map #mm-svg .land { fill: #F4F3EE; fill-opacity: 0.93; stroke: rgba(31,77,58,0.38); }
     #panel-map #mm-svg .land.is-sup { fill: #C9A75E; fill-opacity: 1; stroke: #F4F3EE; }
@@ -1278,7 +1278,7 @@
     .contact-stage { position: relative; isolation: isolate; display: flex; align-items: center; min-height: calc(100svh - 76px); padding: 28px 0 36px; background: var(--cream-soft); }
     .contact-stage::before {
       content: ''; position: absolute; inset: 0; z-index: -1;
-      background: linear-gradient(180deg, rgba(12,18,16,0.66) 0%, rgba(12,18,16,0.55) 100%), url('images/contact-banner.jpg') center 58% / cover no-repeat;
+      background: linear-gradient(180deg, rgba(12,18,16,0.66) 0%, rgba(12,18,16,0.55) 100%), url('images/contact-banner.webp') center 58% / cover no-repeat;
     }
     .contact-stage .contact-grid { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 44px; align-items: center; width: 100%; margin: 0; }
     .contact-intro { color: var(--white); }
@@ -1377,3 +1377,10 @@
     .topic-empty { margin-top: 36px; padding: 28px; border: 1px dashed var(--border); border-radius: 20px; background: var(--white); font-size: 15px; line-height: 1.6; color: var(--ink-soft); }
     .topic-empty[hidden] { display: none; }
     .topic-empty a { color: var(--tan); font-weight: 600; text-underline-offset: 3px; }
+
+    /* Smaller photos on phones: the same pictures at about a third of the weight */
+    @media (max-width: 720px) {
+      #hero { background-image: linear-gradient(180deg, rgba(12,18,16,0.62) 0%, rgba(12,18,16,0.50) 45%, rgba(12,18,16,0.72) 100%), url('images/hero-connection-sm.webp'); }
+      .contact-stage::before { background-image: linear-gradient(180deg, rgba(12,18,16,0.66) 0%, rgba(12,18,16,0.55) 100%), url('images/contact-banner-sm.webp'); }
+      #sourcing .map-stage, #panel-map .map-stage { background-image: url('images/sourcing-ship-sm.webp'); }
+    }
