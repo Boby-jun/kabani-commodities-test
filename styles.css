@@ -1408,6 +1408,13 @@
       /* iOS Safari zooms the page when a field under 16px is focused */
       input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), select, textarea { font-size: 16px !important; }
       #panel-request { margin-top: 16px; }
+      .hamburger { min-width: 44px; min-height: 44px; align-items: center; padding: 10px; margin-right: -10px; }
+      .row-go { padding: 12px 18px; min-height: 44px; display: inline-flex; align-items: center; font-size: 13.5px; }
+      .topic-items a { display: inline-block; padding: 6px 0; }
+      .contact-aside a, .nav-login { display: inline-block; padding-top: 10px; padding-bottom: 10px; }
+      .btn-primary, .btn-outline, .form-submit { min-height: 48px; }
+      .map-controls { gap: 6px; }
+      .map-controls button { width: 40px; height: 40px; }
       .foot-col ul { gap: 0; }
       .foot-col li a { display: inline-block; padding: 11px 0; }
       .foot-bottom a { display: inline-block; padding: 8px 0; }
