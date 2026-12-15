@@ -1213,3 +1213,57 @@
     .contact-form .form-row-top .chip input:checked + span { padding-left: 34px; }
     .contact-form .form-row-top .chip input:checked + span::before { position: absolute; left: 13px; top: 50%; margin: -7px 0 0; }
     @media (max-width: 430px) { .contact-form .form-row-top .chip-row { gap: 8px; } .contact-form .form-row-top .chip span { padding-left: 29px; padding-right: 12px; font-size: 13.5px; } .contact-form .form-row-top .chip input:checked + span { padding-left: 29px; } .contact-form .form-row-top .chip input:checked + span::before { left: 9px; } }
+
+    /* ── Supply and Demand lists: every column fits inside the card, headings sit exactly over their cells ── */
+    .slicer[hidden] { display: none; }
+    @media (min-width: 1181px) {
+      .market-panel .market-table { table-layout: fixed; width: 100%; }
+      .market-panel .market-table th, .market-panel .market-table td { padding-left: 12px; padding-right: 12px; min-width: 0; overflow-wrap: anywhere; }
+      .market-panel .market-table th:first-child, .market-panel .market-table td:first-child { padding-left: 22px; }
+      .market-panel .market-table th:last-child, .market-panel .market-table td:last-child { padding-right: 22px; }
+      .market-panel .market-table td.cell-name { width: auto; max-width: none; min-width: 0; }
+      .market-panel .market-table td.cell-name .row-note { max-width: none; }
+      .market-panel .market-table td.cell-date { min-width: 0; }
+      .market-panel .market-table td { vertical-align: top; padding-top: 20px; padding-bottom: 20px; }
+      .market-panel .market-table td.col-go { vertical-align: top; padding-top: 16px; }
+      .market-panel .market-table th { padding-left: 12px; padding-right: 12px; }
+      .market-panel .market-table th.has-slicer { padding-left: 6px; padding-right: 6px; }
+      .market-panel .market-table th:first-child.has-slicer { padding-left: 16px; }
+      .market-panel .market-table th .slicer-btn { max-width: 100%; letter-spacing: 0.05em; }
+      /* widths: percentages of the card, so nothing ever runs past its right edge */
+      #panel-supply .market-table th:nth-child(1) { width: 22%; }
+      #panel-supply .market-table th:nth-child(2) { width: 11%; }
+      #panel-supply .market-table th:nth-child(3) { width: 12%; }
+      #panel-supply .market-table th:nth-child(4) { width: 14%; }
+      #panel-supply .market-table th:nth-child(5) { width: 11%; }
+      #panel-supply .market-table th:nth-child(6) { width: 10%; }
+      #panel-supply .market-table th:nth-child(7) { width: 10%; }
+      #panel-supply .market-table th:nth-child(8) { width: 10%; }
+      #panel-demand .market-table th:nth-child(1) { width: 18%; }
+      #panel-demand .market-table th:nth-child(2) { width: 9%; }
+      #panel-demand .market-table th:nth-child(3) { width: 10%; }
+      #panel-demand .market-table th:nth-child(4) { width: 12%; }
+      #panel-demand .market-table th:nth-child(5) { width: 9%; }
+      #panel-demand .market-table th:nth-child(6) { width: 9%; }
+      #panel-demand .market-table th:nth-child(7) { width: 11%; }
+      #panel-demand .market-table th:nth-child(8) { width: 9%; }
+      #panel-demand .market-table th:nth-child(9) { width: 13%; }
+      .market-panel .row-go { white-space: nowrap; }
+    }
+    /* Below 1181px the lists become cards (a nine-column table cannot stay readable there); filters sit in the bar above */
+    @media (max-width: 1180px) {
+      .market-panel .market-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+      .market-panel .market-table, .market-panel .market-table tbody, .market-panel .market-table tr, .market-panel .market-table td { display: block; width: 100%; }
+      .market-panel .market-table tr { padding: 18px 22px; border-top: 1px solid var(--border); }
+      .market-panel .market-table tr:first-child { border-top: 0; }
+      .market-panel .market-table td { border: 0; padding: 4px 0; display: flex; justify-content: space-between; align-items: baseline; gap: 16px; text-align: right; min-width: 0; max-width: none; }
+      .market-panel .market-table td::before { content: attr(data-label); font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-soft); text-align: left; flex: none; }
+      .market-panel .market-table td.cell-name { display: block; text-align: left; padding-bottom: 8px; width: 100%; }
+      .market-panel .market-table td.cell-name::before { content: none; }
+      .market-panel .market-table td.cell-name .row-name { font-size: 16px; }
+      .market-panel .market-table td.cell-name .row-note { max-width: none; }
+      .market-panel .market-table td.col-go { padding-top: 12px; justify-content: flex-start; }
+      .market-panel .market-table td.col-go::before { content: none; }
+      .market-panel .market-table tbody tr:hover td { background: none; }
+      .market-panel .market-table td.cell-date { min-width: 0; }
+    }

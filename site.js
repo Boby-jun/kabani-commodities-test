@@ -477,24 +477,29 @@ function fmtAdded(v) {
   return m ? (+m[3]) + ' ' + ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][+m[2] - 1] + ' ' + m[1] : '\u2014';
 }
 var MarketFilter = (function () {
-  var sel = {}, subs = [], dims = { origin: {}, volume: {}, quality: {}, when: {}, added: {} };
+  var sel = {}, subs = [], dims = { origin: {}, volume: {}, quality: {}, when: {}, incoterms: {}, destination: {}, added: {} };
   // what a listing shows in each column, with the same fallbacks the tables use
   function val(l, d) {
     if (d === 'origin') return l.origin || (l.type === 'supply' ? 'Shared on request' : 'Any');
     if (d === 'when') return l.when || 'Flexible';
     if (d === 'added') return fmtAdded(l.added);
+    if (d === 'destination') return l.port || l.country || '';   // only demand rows have one
     return l[d] || 'On request';
   }
+  // "FOB, CIF" is two terms: a filter on FOB should find it
+  function parts(d, v) { return d === 'incoterms' ? String(v).split(/\s*,\s*/) : [v]; }
   function fire() { subs.forEach(function (f) { f(); }); }
-  function dimOk(v) { return Object.keys(dims).every(function (d) { return !Object.keys(dims[d]).length || !!dims[d][v[d]]; }); }
+  function dimOk(v) {   // a column the list does not have (Destination on Supply) never filters it out
+    return Object.keys(dims).every(function (d) { return !Object.keys(dims[d]).length || v[d] === undefined || parts(d, v[d]).some(function (x) { return !!dims[d][x]; }); });
+  }
   return {
     has: function (slug) { return Object.keys(sel).length === 0 || !!sel[slug]; },
     list: function () { return Object.keys(sel); },
     set: function (slugs) { sel = {}; slugs.forEach(function (s) { sel[s] = true; }); fire(); },
     dim: function (d) { return Object.keys(dims[d]); },
     setDim: function (d, vals) { dims[d] = {}; vals.forEach(function (x) { dims[d][x] = true; }); fire(); },
-    val: val,
-    match: function (l) { return this.has(l.commodity) && dimOk({ origin: val(l, 'origin'), volume: val(l, 'volume'), quality: val(l, 'quality'), when: val(l, 'when'), added: val(l, 'added') }); },
+    val: val, parts: parts,
+    match: function (l) { return this.has(l.commodity) && dimOk({ origin: val(l, 'origin'), volume: val(l, 'volume'), quality: val(l, 'quality'), when: val(l, 'when'), incoterms: val(l, 'incoterms'), destination: l.type === 'demand' ? val(l, 'destination') || 'Not specified' : undefined, added: val(l, 'added') }); },
     matchRow: function (slug, v) { return this.has(slug) && dimOk(v); },
     active: function () { return Object.keys(sel).length > 0 || Object.keys(dims).some(function (d) { return Object.keys(dims[d]).length > 0; }); },
     clear: function () { sel = {}; Object.keys(dims).forEach(function (d) { dims[d] = {}; }); fire(); },
@@ -565,8 +570,8 @@ var MarketFilter = (function () {
     document.querySelectorAll('.market-panel[data-type="supply"], .market-panel[data-type="demand"]').forEach(function (p) {
       var visible = 0;
       p.querySelectorAll('tbody tr').forEach(function (r) {
-        var cell = function (label) { var c = r.querySelector('td[data-label="' + label + '"]'); return c ? c.textContent.trim() : ''; };
-        var off = !MarketFilter.matchRow(r.getAttribute('data-commodity'), { origin: cell('Origin'), volume: cell('Volume'), quality: cell('Quality'), when: cell('Shipment'), added: cell('Date added') });
+        var cell = function (label) { var c = r.querySelector('td[data-label="' + label + '"]'); return c ? c.textContent.trim() : undefined; };
+        var off = !MarketFilter.matchRow(r.getAttribute('data-commodity'), { origin: cell('Origin'), volume: cell('Volume'), quality: cell('Quality'), when: cell('Shipment'), incoterms: cell('Incoterms'), destination: cell('Destination'), added: cell('Date added') });
         r.classList.toggle('is-filtered', off); if (!off) visible++;
       });
       var empty = p.querySelector('.market-empty');
@@ -606,7 +611,7 @@ var MarketFilter = (function () {
 (function columnSlicers() {
   var tools = document.querySelector('.market-tools'), clearBtn = document.getElementById('slicer-clear'), first = document.getElementById('slicer-btn');
   if (!tools || !clearBtn || !first) return;
-  var DIMS = [['origin', 'Origin'], ['volume', 'Volume'], ['quality', 'Quality'], ['when', 'Shipment'], ['added', 'Date added']], parts = {};
+  var DIMS = [['origin', 'Origin'], ['volume', 'Volume'], ['quality', 'Quality'], ['when', 'Shipment'], ['incoterms', 'Incoterms'], ['destination', 'Destination'], ['added', 'Date added']], parts = {};
   var chevron = first.querySelector('svg').outerHTML;
 
   function closeAll(except) {
@@ -632,7 +637,11 @@ var MarketFilter = (function () {
     var list = MarketStore.get();
     DIMS.forEach(function (d) {
       var key = d[0], p = parts[key], seen = {}, vals = [];
-      list.forEach(function (l) { var v = MarketFilter.val(l, key); if (!seen[v]) { seen[v] = true; vals.push(v); } });
+      list.forEach(function (l) {
+        if (key === 'destination' && l.type !== 'demand') return;
+        var v = MarketFilter.val(l, key); if (key === 'destination' && !v) v = 'Not specified';
+        MarketFilter.parts(key, v).forEach(function (x) { if (!seen[x]) { seen[x] = true; vals.push(x); } });
+      });
       vals.sort(function (x, y) { return x.localeCompare(y, undefined, { numeric: true }); });
       var keep = MarketFilter.dim(key).filter(function (v) { return seen[v]; });
       p.panel.textContent = '';
@@ -661,7 +670,7 @@ var MarketFilter = (function () {
   MarketFilter.on(paint);
 
   /* Where the slicers live: inside the column headings of the visible table; in the bar above the map, and on phones (no headings). */
-  var mq = window.matchMedia('(max-width: 720px)');
+  var mq = window.matchMedia('(max-width: 1180px)');   // below this the lists turn into cards with no column headings
   window.__placeSlicers = function () {
     var tab = window.__currentTab ? window.__currentTab() : 'supply';
     tools.hidden = tab === 'request';
@@ -669,6 +678,7 @@ var MarketFilter = (function () {
     var inHeads = tab !== 'map' && !mq.matches && panelEl;
     var wraps = { commodity: first.closest('.slicer') };
     DIMS.forEach(function (d) { wraps[d[0]] = parts[d[0]].wrap; });
+    parts.destination.wrap.hidden = tab === 'supply';   // only the Demand list has a destination
     var mmS = document.getElementById('mm-slicers'), onMap = tab === 'map' && !!mmS;   // on the Map tab the slicers sit right above the map, beside Supply / Demand / Both
     Object.keys(wraps).forEach(function (k) {
       var th = inHeads ? panelEl.querySelector('thead th[data-dim="' + k + '"]') : null;
@@ -875,7 +885,7 @@ var MarketFilter = (function () {
       tr.appendChild(td('Quality', r.quality || 'On request'));
       tr.appendChild(td('Shipment', r.when || 'Flexible'));
       tr.appendChild(td('Incoterms', r.incoterms || 'On request'));
-      if (type === 'demand') tr.appendChild(td('Destination', r.port || r.country || ''));
+      if (type === 'demand') tr.appendChild(td('Destination', r.port || r.country || 'Not specified'));
       var dc = td('Date added', fmtAdded(r.added)); dc.className = 'cell-date'; tr.appendChild(dc);
       var go = document.createElement('td'); go.className = 'col-go';
       var l = document.createElement('a'); l.className = 'row-go';
