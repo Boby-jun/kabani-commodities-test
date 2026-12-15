@@ -1359,3 +1359,5 @@
     .contact-intro .contact-aside { margin-top: auto; }
     .contact-form .role-group .chip span, .contact-form .role-group .chip input:checked + span { padding-left: 31px; padding-right: 22px; }
     .contact-form .role-group .chip input:checked + span::before { left: 11px; }
+    .contact-intro { gap: 0; }
+    .contact-intro > p { margin-bottom: 28px; }
