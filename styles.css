@@ -1405,6 +1405,9 @@
       .docs-legend { gap: 6px 16px; margin: 4px 0 14px; }
       .market-table td.col-go .btn-outline, .market-table td.col-go a, .docs-btn { min-height: 44px; display: inline-flex; align-items: center; gap: 8px; }
       .market-tools > .slicer:nth-last-child(2):nth-child(odd), .mm-slicers > .slicer:nth-last-child(2):nth-child(odd) { grid-column: 1 / -1; }
+      /* iOS Safari zooms the page when a field under 16px is focused */
+      input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), select, textarea { font-size: 16px !important; }
+      #panel-request { margin-top: 16px; }
       .foot-col ul { gap: 0; }
       .foot-col li a { display: inline-block; padding: 11px 0; }
       .foot-bottom a { display: inline-block; padding: 8px 0; }
