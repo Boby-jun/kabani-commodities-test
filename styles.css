@@ -1326,3 +1326,9 @@
     .contact-stage .contact-form .form-group textarea { min-height: 72px; }
     .contact-stage .contact-form .role-group { flex-direction: row; align-items: center; flex-wrap: wrap; gap: 8px 18px; }
     @media (max-width: 1000px) { .contact-stage { padding: 36px 0 48px; } }
+    /* "I am a": the tick sits in reserved space, so picking one never moves the others */
+    .contact-form .role-group .chip-row { flex-wrap: nowrap; }
+    .contact-form .role-group .chip span { position: relative; padding-left: 34px; padding-right: 20px; white-space: nowrap; }
+    .contact-form .role-group .chip input:checked + span { padding-left: 34px; }
+    .contact-form .role-group .chip input:checked + span::before { position: absolute; left: 13px; top: 50%; margin: -7px 0 0; }
+    @media (max-width: 430px) { .contact-form .role-group .chip-row { gap: 8px; } .contact-form .role-group .chip span, .contact-form .role-group .chip input:checked + span { padding-left: 29px; padding-right: 12px; font-size: 13.5px; } .contact-form .role-group .chip input:checked + span::before { left: 9px; } }
