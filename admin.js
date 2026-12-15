@@ -42,10 +42,9 @@ const SAMPLE = [
   { type: 'demand', commodity: 'urea', origin: '', volume: '5,000 t', quality: '46% nitrogen, granular', when: 'March 2027', port: 'Mombasa', country: 'Kenya', details: 'Bagged in 50 kg, or bulk. Origin open.' },
 ];
 
-/* ---------- sign-in lifetime: signed out after 30 minutes without activity ----------
-   'kabani-admin-seen' holds the time of the last activity. site.js keeps it fresh while the owner
-   browses the public pages and reads the same key, so the clock is shared across the whole site. */
-const IDLE_MS = 30 * 60 * 1000;
+/* ---------- sign-in lifetime: a sign-in is valid for 30 days, then it ends ----------
+   'kabani-admin-seen' holds the time of the sign-in. Activity does not extend it. site.js reads the same key. */
+const IDLE_MS = 30 * 24 * 60 * 60 * 1000;
 let signOutNow = () => {};
 const seenAt = () => { try { return Number(localStorage.getItem('kabani-admin-seen')) || 0; } catch (e) { return 0; } };
 const touch = () => { try { localStorage.setItem('kabani-admin-seen', String(Date.now())); } catch (e) { /* storage blocked */ } };
@@ -55,11 +54,8 @@ const expire = () => {
   $('admin-timeout').hidden = false; // shown on the sign-in card once the sign-out lands
   return signOutNow();
 };
-(function watchActivity() {
-  let last = 0;
-  const bump = () => { const n = Date.now(); if (n - last < 20000) return; last = n; if (!idleExpired()) touch(); };
-  ['pointerdown', 'keydown', 'scroll', 'touchstart'].forEach((ev) => window.addEventListener(ev, bump, { passive: true, capture: true }));
-  setInterval(() => { if (!demo && store && store.live && idleExpired()) expire(); }, 30000);
+(function watchSession() {
+  setInterval(() => { if (!demo && store && store.live && idleExpired()) expire(); }, 60000);
   document.addEventListener('visibilitychange', () => { if (!document.hidden && !demo && store && store.live && idleExpired()) expire(); });
 })();
 
@@ -92,7 +88,7 @@ async function firebaseStore(onUser) {
   const app = initializeApp({ apiKey: cfg.apiKey, authDomain: cfg.authDomain, projectId: cfg.projectId, appId: cfg.appId });
   const auth = A.getAuth(app), db = F.getFirestore(app);
   $('admin-signin-btn').addEventListener('click', async () => {
-    touch(); $('admin-timeout').hidden = true; // a fresh sign-in starts a fresh 30 minutes
+    touch(); $('admin-timeout').hidden = true; // a fresh sign-in starts a fresh 30 days
     const provider = new A.GoogleAuthProvider();
     provider.setCustomParameters({ login_hint: cfg.ownerEmail, hd: cfg.ownerEmail.split('@')[1] });
     try { $('admin-error').hidden = true; await A.signInWithPopup(auth, provider); }
@@ -105,8 +101,9 @@ async function firebaseStore(onUser) {
   const sent = (m) => { const p = $('admin-sent'); p.textContent = m || ''; p.hidden = !m; };
   const fail = (m) => { $('admin-error').textContent = m || ''; $('admin-error').hidden = !m; };
   const finish = async (email) => {
+    touch();
     try { await A.signInWithEmailLink(auth, email, location.href); try { localStorage.removeItem(KEY); } catch (e) { /* ignore */ } history.replaceState(null, '', location.pathname); finishing = false; }
-    catch (e) { fail('That sign-in link did not work (' + (e.code || e.message) + '). It may have expired or been used already. Request a new one.'); finishing = false; history.replaceState(null, '', location.pathname); $('admin-code-btn').textContent = 'Sign in'; $('admin-code-wrap').hidden = false; $('admin-alt').hidden = false; }
+    catch (e) { fail('That sign-in link did not work (' + (e.code || e.message) + '). It may have expired or been used already. Request a new one.'); finishing = false; history.replaceState(null, '', location.pathname); $('admin-link-btn').hidden = false; $('admin-more').hidden = false; $('admin-alt').hidden = false; }
   };
   if (finishing) {
     $('admin-signin-title').textContent = 'Finish signing in';
@@ -121,7 +118,7 @@ async function firebaseStore(onUser) {
     if (email.toLowerCase() !== cfg.ownerEmail.toLowerCase()) { fail('This email does not have admin access.'); return ''; }
     return email;
   };
-  if (finishing) { $('admin-code-wrap').hidden = true; $('admin-code-btn').textContent = 'Finish signing in'; $('admin-alt').hidden = true; }
+  if (finishing) { $('admin-link-btn').hidden = true; $('admin-more').hidden = true; $('admin-alt').hidden = true; }
   form.addEventListener('submit', async (e) => {            // email + access code
     e.preventDefault(); fail(''); sent('');
     const email = ownerOnly(); if (!email) return;
@@ -132,7 +129,7 @@ async function firebaseStore(onUser) {
     try { await A.signInWithEmailAndPassword(auth, email, codeInput.value); codeInput.value = ''; }
     catch (err) {
       const c = err.code || '';
-      fail(c === 'auth/invalid-credential' || c === 'auth/wrong-password' || c === 'auth/user-not-found' || c === 'auth/invalid-login-credentials' ? 'That access code is not right. First time, or forgot it? Use Google or the email link below.'
+      fail(c === 'auth/invalid-credential' || c === 'auth/wrong-password' || c === 'auth/user-not-found' || c === 'auth/invalid-login-credentials' ? 'That access code is not right. Forgot it? Use the email link instead.'
         : c === 'auth/too-many-requests' ? 'Too many attempts. Wait a few minutes, or use the email link below.'
         : c === 'auth/operation-not-allowed' ? 'Access codes are not switched on in Firebase yet. Use Google or the sign-in link for now.'
         : 'Could not sign in (' + (c || err.message) + ').');
@@ -170,7 +167,7 @@ async function firebaseStore(onUser) {
     try {
       if (user.providerData.some((p) => p.providerId === 'password')) await A.updatePassword(user, a1);
       else await A.linkWithCredential(user, A.EmailAuthProvider.credential(user.email, a1));
-      cform.reset(); cok.hidden = false; touch();
+      cform.reset(); cok.hidden = false;
     } catch (err) {
       const c = err.code || '';
       bad(c === 'auth/requires-recent-login' ? 'For safety, sign out and sign in again, then set the code.'
@@ -481,11 +478,11 @@ $('admin-import-btn').addEventListener('click', async () => {
     await firebaseStore(async (user) => {
       $('admin-user').hidden = !user;
       const remember = (on) => { try { if (on) localStorage.setItem('kabani-admin', '1'); else localStorage.removeItem('kabani-admin'); } catch (e) { /* storage blocked */ } };
-      if (!user) { remember(false); show('admin-signin'); return; }
+      if (!user) { remember(false); try { localStorage.removeItem('kabani-admin-seen'); } catch (e) { /* ignore */ } show('admin-signin'); return; }
       $('admin-email').textContent = user.email;
       const owner = user.email && user.email.toLowerCase() === cfg.ownerEmail.toLowerCase() && user.emailVerified;
       if (!owner) { remember(false); show('admin-denied'); return; }
-      if (idleExpired()) { await expire(); return; } // came back after 30+ minutes: the saved sign-in is no longer valid
+      if (idleExpired()) { await expire(); return; } // the 30 days are over: the saved sign-in is no longer valid
       if (!seenAt()) touch();
       remember(true); show('admin-app'); await load();
     });
