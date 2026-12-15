@@ -1384,3 +1384,25 @@
       .contact-stage::before { background-image: linear-gradient(180deg, rgba(12,18,16,0.66) 0%, rgba(12,18,16,0.55) 100%), url('images/contact-banner-sm.webp'); }
       #sourcing .map-stage, #panel-map .map-stage { background-image: url('images/sourcing-ship-sm.webp'); }
     }
+
+    /* ── PHONE POLISH (iPhone widths) ──
+       Tabs fit as a segmented control, filters sit in a tidy two-column grid, every tap target is at least 44px tall. */
+    @media (max-width: 720px) {
+      .seg[role="tablist"] { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); width: 100%; gap: 4px; border-radius: 28px; }
+      .seg[role="tablist"] button, .market-bar .seg[role="tablist"] button { min-height: 44px; padding: 10px 6px; font-size: 14px; gap: 6px; white-space: nowrap; justify-content: center; }
+      .seg[role="tablist"] #tab-request { grid-column: 1 / -1; }
+      .seg[role="tablist"] span { padding: 3px 7px; }
+
+      .market-tools { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+      .market-tools .slicer { min-width: 0; }
+      .market-tools .slicer-btn { width: 100%; max-width: none; min-height: 44px; justify-content: space-between; padding: 10px 14px; font-size: 14px; }
+      .market-tools .slicer-clear { grid-column: 1 / -1; min-height: 44px; justify-self: start; }
+      .mm-slicers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+      .mm-slicers .slicer { min-width: 0; }
+      .mm-slicers .slicer-btn { width: 100%; max-width: none; min-height: 44px; justify-content: space-between; padding: 10px 14px; font-size: 14px; }
+      .mm-slicers .slicer-clear { grid-column: 1 / -1; justify-self: start; min-height: 44px; }
+
+      .docs-legend { gap: 6px 16px; margin: 4px 0 14px; }
+      .market-table td.col-go .btn-outline, .market-table td.col-go a, .docs-btn { min-height: 44px; display: inline-flex; align-items: center; }
+      .market-table td.cell-name a { display: inline-block; padding: 6px 0; }
+    }
