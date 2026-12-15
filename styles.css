@@ -1212,4 +1212,4 @@
     .contact-form .form-row-top .chip span { position: relative; padding-left: 34px; padding-right: 20px; white-space: nowrap; }
     .contact-form .form-row-top .chip input:checked + span { padding-left: 34px; }
     .contact-form .form-row-top .chip input:checked + span::before { position: absolute; left: 13px; top: 50%; margin: -7px 0 0; }
-    @media (max-width: 380px) { .contact-form .form-row-top .chip-row { gap: 8px; } .contact-form .form-row-top .chip span { padding-left: 30px; padding-right: 14px; } .contact-form .form-row-top .chip input:checked + span { padding-left: 30px; } .contact-form .form-row-top .chip input:checked + span::before { left: 10px; } }
+    @media (max-width: 430px) { .contact-form .form-row-top .chip-row { gap: 8px; } .contact-form .form-row-top .chip span { padding-left: 29px; padding-right: 12px; font-size: 13.5px; } .contact-form .form-row-top .chip input:checked + span { padding-left: 29px; } .contact-form .form-row-top .chip input:checked + span::before { left: 9px; } }
