@@ -1204,3 +1204,12 @@
     .docs-dlg-note { margin: 0; font-size: 13px; line-height: 1.6; color: var(--ink-soft); }
     .docs-dlg-note a { color: var(--tan); font-weight: 600; }
     @media (max-width: 720px) { .docs-btn { margin-top: 8px; } .docs-dlg-list li { flex-wrap: wrap; row-gap: 2px; } .docs-dlg-status { flex-basis: 100%; margin-left: 22px; } }
+
+    /* Contact form "I am a": the three choices stay on one line and never move when one is picked.
+       The tick is drawn inside the chip's own padding, so the width is the same ticked or not. */
+    .contact-form .form-row-top { grid-template-columns: 1fr; gap: 28px; }
+    .contact-form .form-row-top .chip-row { flex-wrap: nowrap; }
+    .contact-form .form-row-top .chip span { position: relative; padding-left: 34px; padding-right: 20px; white-space: nowrap; }
+    .contact-form .form-row-top .chip input:checked + span { padding-left: 34px; }
+    .contact-form .form-row-top .chip input:checked + span::before { position: absolute; left: 13px; top: 50%; margin: -7px 0 0; }
+    @media (max-width: 380px) { .contact-form .form-row-top .chip-row { gap: 8px; } .contact-form .form-row-top .chip span { padding-left: 30px; padding-right: 14px; } .contact-form .form-row-top .chip input:checked + span { padding-left: 30px; } .contact-form .form-row-top .chip input:checked + span::before { left: 10px; } }
