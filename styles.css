@@ -1227,8 +1227,9 @@
       .market-panel .market-table td { vertical-align: top; padding-top: 20px; padding-bottom: 20px; }
       .market-panel .market-table td.col-go { vertical-align: top; padding-top: 16px; }
       .market-panel .market-table th { padding-left: 12px; padding-right: 12px; }
-      .market-panel .market-table th.has-slicer { padding-left: 6px; padding-right: 6px; }
-      .market-panel .market-table th:first-child.has-slicer { padding-left: 16px; }
+      .market-panel .market-table th.has-slicer { padding-left: 12px; padding-right: 4px; }   /* label text starts exactly where the cell text below starts */
+      .market-panel .market-table th:first-child.has-slicer { padding-left: 22px; }
+      .market-panel .market-table th { overflow-wrap: normal; word-break: normal; }
       .market-panel .market-table th .slicer-btn { max-width: 100%; letter-spacing: 0.05em; }
       /* widths: percentages of the card, so nothing ever runs past its right edge */
       #panel-supply .market-table th:nth-child(1) { width: 22%; }
