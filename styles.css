@@ -1361,3 +1361,6 @@
     .contact-form .role-group .chip input:checked + span::before { left: 11px; }
     .contact-intro { gap: 0; }
     .contact-intro > p { margin-bottom: 28px; }
+    /* Contact page: the block starts near the top of the photo instead of floating in the middle */
+    .contact-stage { align-items: flex-start; padding-top: 40px; padding-bottom: 56px; }
+    @media (max-width: 1000px) { .contact-stage { padding-top: 32px; } }
