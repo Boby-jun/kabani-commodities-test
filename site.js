@@ -917,3 +917,28 @@ var MarketFilter = (function () {
   document.getElementById('login-close').addEventListener('click', function () { dlg.close(); });
   dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); }); // click on the dimmed backdrop
 })();
+
+/* Home page, "A wide range of commodities": only commodities that have supply or demand listed right now, and only the topics that contain one.
+   It grows by itself as listings are added in the admin. If the live data cannot be read, the full list stays. */
+(function homeTopics() {
+  var list = document.getElementById('topic-list'), cfg = window.KABANI_FIREBASE;
+  if (!list || !cfg || !cfg.projectId) return;
+  var rows = [].slice.call(list.querySelectorAll('.topic-row')), empty = document.getElementById('topic-empty');
+  var cache = rows.map(function (r) { return { row: r, box: r.querySelector('.topic-items'), links: [].slice.call(r.querySelectorAll('.topic-items a')) }; });
+  list.classList.add('is-loading');
+  var url = 'https://firestore.googleapis.com/v1/projects/' + encodeURIComponent(cfg.projectId) + '/databases/(default)/documents/listings?pageSize=300';
+  fetch(url).then(function (r) { if (!r.ok) throw new Error('not live'); return r.json(); }).then(function (res) {
+    var live = {}, any = false;
+    (res.documents || []).forEach(function (d) {
+      var f = d.fields || {}, t = f.type && f.type.stringValue, c = f.commodity && f.commodity.stringValue;
+      if (c && (t === 'supply' || t === 'demand')) { live[c] = true; any = true; }
+    });
+    cache.forEach(function (c) {
+      var shown = c.links.filter(function (a) { return live[a.getAttribute('href').replace(/\.html$/, '')]; });
+      c.box.textContent = '';
+      shown.forEach(function (a, i) { if (i) c.box.appendChild(document.createTextNode(', ')); c.box.appendChild(a); });
+      c.row.hidden = shown.length === 0;
+    });
+    list.hidden = !any; if (empty) empty.hidden = any;
+  }).catch(function () { /* keep the full list */ }).then(function () { list.classList.remove('is-loading'); });
+})();

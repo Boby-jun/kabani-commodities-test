@@ -1370,3 +1370,10 @@
     @media (max-width: 1000px) { .contact-stage { padding-top: 36px; } }
     .contact-stage { padding-top: clamp(44px, 9.5vh, 96px); }
     @media (max-width: 1000px) { .contact-stage { padding-top: 40px; } }
+
+    /* Home: topic list that follows the live listings */
+    .topic-list.is-loading { visibility: hidden; min-height: 180px; }
+    .topic-row[hidden], .topic-list[hidden] { display: none; }
+    .topic-empty { margin-top: 36px; padding: 28px; border: 1px dashed var(--border); border-radius: 20px; background: var(--white); font-size: 15px; line-height: 1.6; color: var(--ink-soft); }
+    .topic-empty[hidden] { display: none; }
+    .topic-empty a { color: var(--tan); font-weight: 600; text-underline-offset: 3px; }
