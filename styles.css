@@ -1354,3 +1354,8 @@
       .contact-stage .contact-grid, .contact-stage .section-inner.contact-grid { grid-template-columns: 1fr; gap: 28px; padding: 0 24px; }
       .contact-intro { gap: 24px; }
     }
+    .contact-intro { justify-content: flex-start; }
+    .contact-intro h1 { margin-bottom: 14px; }
+    .contact-intro .contact-aside { margin-top: auto; }
+    .contact-form .role-group .chip span, .contact-form .role-group .chip input:checked + span { padding-left: 31px; padding-right: 22px; }
+    .contact-form .role-group .chip input:checked + span::before { left: 11px; }
