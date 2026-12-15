@@ -1366,3 +1366,5 @@
     @media (max-width: 1000px) { .contact-stage { padding-top: 32px; } }
     .contact-stage { padding-top: 76px; padding-bottom: 64px; }
     @media (max-width: 1000px) { .contact-stage { padding-top: 36px; } }
+    .contact-stage { padding-top: clamp(40px, 8vh, 76px); }
+    @media (max-width: 1000px) { .contact-stage { padding-top: 36px; } }
