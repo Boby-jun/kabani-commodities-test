@@ -1415,6 +1415,8 @@
       .btn-primary, .btn-outline, .form-submit { min-height: 48px; }
       .map-controls { gap: 6px; }
       .map-controls button { width: 40px; height: 40px; }
+      .panel-showall { min-height: 44px; }
+      .admin-bar .nav-logo, .admin-bar a { display: inline-flex; align-items: center; min-height: 44px; }
       .foot-col ul { gap: 0; }
       .foot-col li a { display: inline-block; padding: 11px 0; }
       .foot-bottom a { display: inline-block; padding: 8px 0; }
