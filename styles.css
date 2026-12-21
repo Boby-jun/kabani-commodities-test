@@ -1446,14 +1446,16 @@
       .admin-page .section-inner { max-width: 1320px; padding: 0 40px; }
       .market-table.admin-table { table-layout: fixed; }
       .admin-table thead th:first-child { width: 20%; }
-      .admin-table thead th:last-child { width: 112px; }
+      .admin-table thead th:last-child { width: 140px; }
       .admin-table th, .admin-table td { overflow-wrap: break-word; }
       .admin-table td.cell-date { overflow-wrap: normal; }
     }
     @media (min-width: 721px) and (max-width: 1439px) {
-      .admin-table thead th:last-child, .admin-table .col-go { width: 112px; white-space: normal; }
+      .admin-table .col-go { padding-left: 8px; white-space: normal; }
       .admin-row-actions { flex-direction: column; align-items: stretch; }
+      .admin-row-actions .panel-showall { white-space: nowrap; text-align: center; padding: 7px 10px; }
     }
+    @media (min-width: 721px) and (max-width: 1180px) { .admin-table thead th:last-child { width: 128px; } }
     @media (min-width: 1440px) { .admin-table thead th:last-child { width: 236px; } }
     @media (max-width: 720px) {
       .admin-table .col-go { text-align: left; }
