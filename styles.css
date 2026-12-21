@@ -1430,3 +1430,9 @@
       .foot-bottom a { display: inline-flex; align-items: center; min-height: 44px; }
       .market-table td.cell-name a { display: inline-block; padding: 11px 0 8px; }
     }
+
+    /* Admin sign in: the access code is the main way in, the email link is the fallback */
+    .admin-more { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; margin-top: 20px; font-size: 13.5px; line-height: 1.5; color: var(--ink-soft); }
+    .admin-email-form .admin-code-wrap { margin-top: 6px; }
+    .admin-email-form .admin-code-wrap .btn-primary { align-self: flex-start; margin-top: 8px; }
+    .admin-more .slicer-link { font-size: 13.5px; padding: 10px 0; }
