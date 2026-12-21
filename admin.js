@@ -306,7 +306,9 @@ function render() {
     if (isDemand) tr.append(cell([l.port, l.country].filter(Boolean).join(', '), 'Destination'));
     const added = cell(fmtAdded(l.added), 'Date added'); added.className = 'cell-date'; tr.append(added);
     const actions = document.createElement('td'); actions.className = 'col-go';
-    actions.append(button('Edit', 'panel-showall', () => fill(l, true)), ' ', button('Duplicate', 'panel-showall', () => fill(l, false)), ' ', button('Delete', 'panel-showall admin-del', () => remove(l)));
+    const group = document.createElement('div'); group.className = 'admin-row-actions';
+    group.append(button('Edit', 'panel-showall', () => fill(l, true)), button('Duplicate', 'panel-showall', () => fill(l, false)), button('Delete', 'panel-showall admin-del', () => remove(l)));
+    actions.append(group);
     tr.append(actions); tbody.append(tr);
   }
   const empty = $('admin-empty');
