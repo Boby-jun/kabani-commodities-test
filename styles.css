@@ -1532,3 +1532,8 @@
       .admin-page:has(#admin-signin:not([hidden])) .admin-lead { display: none; }
       #admin-signin { padding: 18px; max-width: 520px; }
     }
+
+    /* Weekly email opt-in on the request form */
+    .rq-news { display: flex; align-items: flex-start; gap: 12px; min-height: 44px; font-size: 14px; line-height: 1.5; font-weight: 500; color: var(--ink); cursor: pointer; }
+    .rq-news[hidden] { display: none; }
+    .rq-news input { flex: none; width: 20px; height: 20px; margin: 1px 0 0; accent-color: var(--green); cursor: pointer; }

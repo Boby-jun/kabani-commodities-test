@@ -118,6 +118,8 @@ function handleContactForm(e) {
 (function requestForm() {
   var form = document.getElementById('request-form'); if (!form) return;
   var cfg = window.KABANI_FIREBASE || {}, err = document.getElementById('rq-error'), ok = document.getElementById('rq-success');
+  var weekly = document.getElementById('rq-weekly'), thanks = ok.textContent;
+  document.getElementById('rq-news').hidden = !cfg.newsletterUrl;
   var SPEC = JSON.parse(document.getElementById('spec-data').textContent);
   var commodity = document.getElementById('rq-commodity'), otherWrap = document.getElementById('rq-other-wrap'), other = document.getElementById('rq-other');
   var originL = document.getElementById('rq-origin-l');
@@ -270,6 +272,9 @@ function handleContactForm(e) {
       .then(function (r) { if (!r.ok) throw new Error('save failed'); return r.json(); })
       .then(function () {
         if (cfg.notifyUrl) { try { fetch(cfg.notifyUrl, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(Object.assign({ _subject: 'New ' + (data.kind === 'supply' ? 'supply offer' : 'purchase request') + ': ' + (data.commodity === 'other' ? data.otherCommodity : data.commodity) }, data)) }); } catch (x) { /* the request is saved either way */ } }
+        var wants = !!cfg.newsletterUrl && weekly.checked;
+        if (wants && /^https:/.test(cfg.newsletterUrl)) { try { fetch(cfg.newsletterUrl, { method: 'POST', mode: 'no-cors', body: new URLSearchParams({ email: data.email, name: data.name, company: data.company, phone: data.phone, kind: data.kind, commodity: data.commodity }) }); } catch (e2) { /* the request itself is saved */ } }
+        ok.textContent = thanks + (wants ? ' To get the weekly email, open the confirmation link we are sending you.' : '');
         form.reset(); ok.hidden = false; ok.focus({ preventScroll: true }); ok.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
       })
       .catch(function () { say('We could not send your request just now. Please try again, or use the contact form.'); })
