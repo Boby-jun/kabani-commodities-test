@@ -1001,7 +1001,7 @@
     .req-item-head { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
     .req-date { font-size: 13px; color: var(--ink-soft); }
     .req-name { font-size: 20px; font-weight: 700; letter-spacing: -0.01em; }
-    .req-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px 24px; margin: 0; }
+    .req-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px 24px; margin: 0; }   /* auto-fill: the commodity questions below keep the same columns */
     .req-grid dt { font-size: 12px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink-soft); }
     .req-grid dd { margin: 2px 0 0; font-size: 15px; font-weight: 500; }
     .req-details { font-size: 14.5px; line-height: 1.6; color: var(--ink); background: var(--cream-soft); border-radius: 12px; padding: 12px 14px; }
