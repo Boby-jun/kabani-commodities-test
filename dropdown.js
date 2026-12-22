@@ -27,10 +27,11 @@
       current = s;
       var was = !panel.hidden;
       panel.hidden = false; wrap.classList.add('is-open'); s.owner.setAttribute('aria-expanded', 'true');
-      if (!was) {   // open upwards only when there is not enough room below and more room above
+      if (!was) {   // open downwards and fit the list to the room there; upwards only when fewer than four rows would show
         var r = wrap.getBoundingClientRect(), h = window.visualViewport ? window.visualViewport.height : window.innerHeight;
-        var below = h - r.bottom, need = Math.min(panel.offsetHeight + 16, 320);
-        wrap.classList.toggle('dd-up', below < need && r.top > below);
+        var below = h - r.bottom - 32, above = r.top - 100, up = below < 190 && above > below;
+        wrap.classList.toggle('dd-up', up);
+        ul.style.maxHeight = Math.max(150, Math.min(300, up ? above : below)) + 'px';
       }
     };
     s.reveal = function (node) { if (node) ul.scrollTop = node.offsetTop - (ul.clientHeight - node.offsetHeight) / 2; };   // scrolls the list, never the page
