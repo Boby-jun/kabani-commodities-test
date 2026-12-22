@@ -1343,8 +1343,13 @@
     .contact-intro { justify-content: flex-start; }
     .contact-intro h1 { margin-bottom: 14px; }
     .contact-intro .contact-aside { margin-top: auto; }
-    .contact-form .role-group .chip span, .contact-form .role-group .chip input:checked + span { padding-left: 31px; padding-right: 22px; }
-    .contact-form .role-group .chip input:checked + span::before { left: 11px; }
+    /* equal space on both sides keeps the word centred; the tick sits inside the left space */
+    .contact-form .role-group .chip span, .contact-form .role-group .chip input:checked + span { justify-content: center; padding-left: 28px; padding-right: 28px; }
+    .contact-form .role-group .chip input:checked + span::before { left: 9px; }
+    @media (max-width: 430px) {
+      .contact-form .role-group .chip span, .contact-form .role-group .chip input:checked + span { padding-left: 23px; padding-right: 23px; }
+      .contact-form .role-group .chip input:checked + span::before { left: 7px; width: 12px; height: 12px; margin-top: -6px; }
+    }
     .contact-intro { gap: 0; }
     .contact-intro > p { margin-bottom: 28px; }
     /* Contact page: the block starts near the top of the photo instead of floating in the middle */
