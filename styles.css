@@ -1507,3 +1507,27 @@
     .doc-groups { overflow: visible; }   /* a status list must be able to open past the card */
     .doc-groups > :first-child { border-radius: 15px 15px 0 0; }
     .doc-groups > :last-child { border-radius: 0 0 15px 15px; }
+
+    /* ===== Admin sign-in: the whole card on one screen, no scrolling ===== */
+    body:has(#admin-signin:not([hidden])) { display: flex; flex-direction: column; min-height: 100vh; min-height: 100svh; }
+    body:has(#admin-signin:not([hidden])) .admin-page { flex: 1 0 auto; display: flex; flex-direction: column; justify-content: center; min-height: 0; padding: 20px 0; }
+    .admin-page:has(#admin-signin:not([hidden])) .section-inner { width: 100%; box-sizing: border-box; }
+    #admin-signin { margin-top: 0; padding: 24px 28px; }
+    #admin-signin p { margin-bottom: 10px; line-height: 1.55; }
+    #admin-signin .admin-email-form { margin: 14px 0 0; }
+    #admin-signin .admin-email-form input { min-height: 46px; padding-top: 11px; padding-bottom: 11px; }
+    #admin-signin .admin-email-form .btn-primary { margin-top: 6px; }
+    #admin-signin .admin-more { margin: 4px 0 6px; }
+    #admin-signin .admin-alt, #admin-signin .admin-try { margin: 0 0 4px; font-size: 13px; }
+    @media (min-width: 900px) {
+      .admin-page:has(#admin-signin:not([hidden])) .section-inner { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 470px); column-gap: 64px; max-width: 1120px; padding: 0 40px; }
+      .admin-page:has(#admin-signin:not([hidden])) .section-title { grid-column: 1; grid-row: 1; align-self: end; margin-bottom: 14px; }
+      .admin-page:has(#admin-signin:not([hidden])) .admin-lead { grid-column: 1; grid-row: 2; align-self: start; margin-bottom: 0; }
+      .admin-page:has(#admin-signin:not([hidden])) #admin-signin { grid-column: 2; grid-row: 1 / span 2; align-self: center; max-width: none; }
+    }
+    @media (max-width: 899px) {
+      body:has(#admin-signin:not([hidden])) .admin-page { justify-content: flex-start; padding: 16px 0; }
+      .admin-page:has(#admin-signin:not([hidden])) .section-title { font-size: 28px; margin: 0 0 12px; }
+      .admin-page:has(#admin-signin:not([hidden])) .admin-lead { display: none; }
+      #admin-signin { padding: 18px; max-width: 520px; }
+    }
