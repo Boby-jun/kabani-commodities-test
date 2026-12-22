@@ -1498,10 +1498,12 @@
     @keyframes dd-in { from { transform: translateY(-4px); } }
     @media (prefers-reduced-motion: reduce) { .dd-panel { animation: none; } .dd-btn svg, .dd-toggle svg { transition: none; } }
     @media (max-width: 720px) { .dd-btn, .req-form .dd-btn { font-size: 16px; } }
-    /* The two other menus (table filters, phone country code) share the same panel. */
-    .slicer-panel, .contact-form .cc-panel, .req-form .cc-panel, .market-table th .slicer-panel { border-radius: 16px; box-shadow: var(--menu-shadow); }
-    .contact-form .cc-panel, .req-form .cc-panel { padding: 8px; }
+    /* The tick-box menus (table filters, commodities of interest) and the phone country code share the same panel. */
+    .slicer-panel, .contact-form .ms-panel, .contact-form .cc-panel, .req-form .cc-panel, .market-table th .slicer-panel { border-radius: 16px; box-shadow: var(--menu-shadow); }
+    .contact-form .ms-panel, .contact-form .cc-panel, .req-form .cc-panel { padding: 8px; }
     .slicer-opt { border-radius: 10px; }
+    .slicer-group > legend { float: left; width: 100%; }   /* keeps the divider above the group name, not through it */
+    .slicer-group > legend + * { clear: both; }
     .doc-groups { overflow: visible; }   /* a status list must be able to open past the card */
     .doc-groups > :first-child { border-radius: 15px 15px 0 0; }
     .doc-groups > :last-child { border-radius: 0 0 15px 15px; }
