@@ -1347,8 +1347,11 @@
     .contact-form .role-group .chip span, .contact-form .role-group .chip input:checked + span { justify-content: center; padding-left: 28px; padding-right: 28px; }
     .contact-form .role-group .chip input:checked + span::before { left: 9px; }
     @media (max-width: 430px) {
-      .contact-form .role-group .chip span, .contact-form .role-group .chip input:checked + span { padding-left: 23px; padding-right: 23px; }
-      .contact-form .role-group .chip input:checked + span::before { left: 7px; width: 12px; height: 12px; margin-top: -6px; }
+      /* the three share one row on a phone */
+      .contact-form .role-group .chip-row { flex-wrap: nowrap; gap: 8px; }
+      .contact-form .role-group .chip { flex: 1 1 auto; }
+      .contact-form .role-group .chip span, .contact-form .role-group .chip input:checked + span { width: 100%; padding-left: 18px; padding-right: 18px; }
+      .contact-form .role-group .chip input:checked + span::before { left: 6px; width: 11px; height: 11px; margin-top: -6px; }
     }
     .contact-intro { gap: 0; }
     .contact-intro > p { margin-bottom: 28px; }
