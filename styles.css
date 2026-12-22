@@ -1526,7 +1526,8 @@
       .admin-page:has(#admin-signin:not([hidden])) #admin-signin { grid-column: 2; grid-row: 1 / span 2; align-self: center; max-width: none; }
     }
     @media (max-width: 899px) {
-      body:has(#admin-signin:not([hidden])) .admin-page { justify-content: flex-start; padding: 16px 0; }
+      body:has(#admin-signin:not([hidden])) .admin-bar { height: 60px; }
+      body:has(#admin-signin:not([hidden])) .admin-page { justify-content: flex-start; padding: 10px 0; }
       .admin-page:has(#admin-signin:not([hidden])) .section-title { font-size: 28px; margin: 0 0 12px; }
       .admin-page:has(#admin-signin:not([hidden])) .admin-lead { display: none; }
       #admin-signin { padding: 18px; max-width: 520px; }
