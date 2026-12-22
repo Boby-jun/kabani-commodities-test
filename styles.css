@@ -1495,7 +1495,7 @@
     .dd-tag { flex: none; font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--tan); }
     .dd-hint { padding: 10px 12px; font-size: 13.5px; font-weight: 500; line-height: 1.45; color: var(--ink-soft); }
     .vol .dd-panel { left: auto; width: max(100%, 200px); }
-    @keyframes dd-in { from { opacity: 0; transform: translateY(-4px); } }
+    @keyframes dd-in { from { transform: translateY(-4px); } }
     @media (prefers-reduced-motion: reduce) { .dd-panel { animation: none; } .dd-btn svg, .dd-toggle svg { transition: none; } }
     @media (max-width: 720px) { .dd-btn, .req-form .dd-btn { font-size: 16px; } }
     /* The two other menus (table filters, phone country code) share the same panel. */
