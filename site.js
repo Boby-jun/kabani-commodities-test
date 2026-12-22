@@ -918,3 +918,18 @@ var MarketFilter = (function () {
     list.hidden = !any; if (empty) empty.hidden = any;
   }).catch(function () { /* keep the full list */ }).then(function () { list.classList.remove('is-loading'); });
 })();
+
+/* Single-choice buttons ("I want to", "I am a"): clicking the selected one again clears it. The field stays required. */
+(function clearableChoices() {
+  [].forEach.call(document.querySelectorAll('.chip input[type="radio"]'), function (radio) {
+    var was = false;
+    function remember() { was = radio.checked; }
+    radio.addEventListener('pointerdown', remember);
+    radio.addEventListener('keydown', function (e) { if (e.key === ' ') remember(); });
+    radio.addEventListener('click', function () {
+      if (!was) return;
+      was = false; radio.checked = false;
+      radio.dispatchEvent(new Event('change', { bubbles: true }));   // the form's questions follow the choice
+    });
+  });
+})();
